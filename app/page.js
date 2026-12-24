@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -12,7 +13,7 @@ import { setMaxContext } from '@/lib/maxBrain';
 import { stopSpeaking } from '@/lib/speech';
 import MaxCompanion, { MaxButton } from '@/components/MaxCompanion';
 import LevelSelector from '@/components/LevelSelector';
-import DashboardTab, { MISSIONS } from '@/components/DashboardTab';
+import { MISSIONS } from '@/components/DashboardTab';
 import BasicsTab from '@/components/BasicsTab';
 import ChatTab from '@/components/ChatTab';
 import ReadingTab from '@/components/ReadingTab';
@@ -21,6 +22,10 @@ import SpeakingTab from '@/components/SpeakingTab';
 import WritingTab from '@/components/WritingTab';
 import VocabTab from '@/components/VocabTab';
 import GamesTab from '@/components/GamesTab';
+
+// Browser only: the tip, weekdays and lesson of the day come from today's date,
+// and a page prepared at build time would carry the date of the build.
+const DashboardTab = dynamic(() => import('@/components/DashboardTab'), { ssr: false, loading: () => <div className="min-h-screen" /> });
 
 const HINTS = {
   basics: 'База — это фундамент. Начнём с алфавита?',
